@@ -1,0 +1,24 @@
+# 严禁将凭据、日志或大体积二进制资料误提交到 Git 历史
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+access.json
+progress.json
+*cookies*
+*token*
+*secret*
+
+# 资料本体请通过 Cloudflare R2 / 网盘 / GitHub Releases 分发，勿入 Git 仓库
+*.pdf
+*.doc
+*.docx
+*.mp3
+*.m4a
+*.zip
+*.7z
+*.rar

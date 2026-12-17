@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>公共学习资料归档站</title>
+  <link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <div id="passcode-gate" class="gate-card" style="display:none;">
+    <h2>请输入访问口令</h2>
+    <p class="subtitle" style="margin-bottom:16px;">输入暗号后即可浏览和检索全部资料</p>
+    <form id="gate-form" style="display:flex; flex-direction:column; gap:10px;">
+      <input id="gate-input" type="password" placeholder="输入访问口令" required>
+      <button class="btn btn-primary" type="submit">进入资料库</button>
+      <div id="gate-err" style="color:#ef4444; font-size:0.84rem;"></div>
+    </form>
+  </div>
+
+  <main id="main-app" class="wrap" style="display:none;">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1 id="site-title">公共学习资料归档站</h1>
+          <p id="site-subtitle" class="subtitle"></p>
+        </div>
+        <a class="btn" href="./清单.csv" download>导出 CSV 目录</a>
+      </div>
+      <div id="stats-bar" class="stats-bar"></div>
+    </header>
+
+    <section class="section-card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 20px;border-left:4px solid #2563eb;">
+      <div style="flex:1;min-width:240px;">
+        <div style="font-weight:700;font-size:0.98rem;margin-bottom:4px;">附赠拓展资料 · 《2026 AI 实战手记》（免费在线互动版）</div>
+        <div style="font-size:0.86rem;color:#64748b;line-height:1.55;">覆盖论文有出处精读、上下文工程、零基础做网页、本地知识库复盘与模型成本核算，支持一键复制指令与 38 页 PDF / 实操模板包免费下载。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0;">
+        <a class="btn btn-primary" href="https://guide.veloxai.top" target="_blank" rel="noopener noreferrer">在线阅读手册 ↗</a>
+        <a class="btn" href="https://guide.veloxai.top/downloads/2026-AI-Playbook-V4.pdf" target="_blank" rel="noopener noreferrer">下载 38 页 PDF</a>
+      </div>
+    </section>
+
+    <section id="packs-section" class="section-card" style="display:none;">
+      <div class="section-head">
+        <h2>整包下载与网盘分流</h2>
+        <div id="mirror-wrap" class="mirror-select" style="display:none;">
+          <label for="mirror-select">下载线路：</label>
+          <select id="mirror-select"></select>
+        </div>
+      </div>
+      <div id="packs-grid" class="packs-grid"></div>
+    </section>
+
+    <section class="section-card">
+      <div class="toolbar">
+        <div class="tabs" id="cat-tabs">
+          <button class="tab active" data-cat="全部">全部</button>
+          <button class="tab" data-cat="真题">真题</button>
+          <button class="tab" data-cat="笔记">笔记</button>
+          <button class="tab" data-cat="考证">考证</button>
+        </div>
+        <div class="search-wrap">
+          <input id="search-input" type="search" placeholder="搜索课程名 / 年份 / 卷别...">
+          <button id="search-clear" class="clear-btn" type="button" title="清空搜索" style="display:none;">×</button>
+        </div>
+      </div>
+
+      <div id="subject-bar" class="chip-bar"></div>
+
+      <div class="filter-grid">
+        <label class="filter-field">
+          <span>课程 / 专项</span>
+          <select id="course-select"></select>
+        </label>
+        <label class="filter-field">
+          <span>年份</span>
+          <select id="year-select"></select>
+        </label>
+        <label class="filter-field">
+          <span>属性标签</span>
+          <select id="tag-select"></select>
+        </label>
+        <label class="filter-field">
+          <span>格式</span>
+          <select id="ext-select">
+            <option value="ALL">全部格式</option>
+            <option value="PDF">PDF</option>
+            <option value="DOCX">DOCX</option>
+            <option value="MP3">MP3</option>
+            <option value="M4A">M4A</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span>排序</span>
+          <select id="sort-select">
+            <option value="year_desc">年份从新到旧</option>
+            <option value="year_asc">年份从旧到新</option>
+            <option value="title_asc">名称排序</option>
+            <option value="size_asc">体积从小到大</option>
+            <option value="size_desc">体积从大到小</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="active-filters" class="active-filters" style="display:none;"></div>
+      <div id="direct-hint" class="hint-note" style="display:none;"></div>
+
+      <div class="meta-row">
+        <div id="result-meta" class="result-meta">正在加载目录...</div>
+        <div class="page-size-wrap">
+          <label for="page-size-select">每页：</label>
+          <select id="page-size-select">
+            <option value="50">50 条</option>
+            <option value="100">100 条</option>
+            <option value="0">全部显示</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-cat">分类 / 学科</th>
+              <th>资料名称</th>
+              <th class="col-ext">格式</th>
+              <th class="col-size">大小</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="file-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="pagination-bar" class="pagination-bar" style="display:none;"></div>
+    </section>
+  </main>
+
+  <div id="preview-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div id="modal-title" class="modal-title">文件预览</div>
+        <div style="display:flex; gap:8px;">
+          <a id="modal-download" class="btn btn-primary" href="#" download target="_blank" rel="noopener">下载原文件</a>
+          <button id="modal-close" class="btn" type="button">关闭</button>
+        </div>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

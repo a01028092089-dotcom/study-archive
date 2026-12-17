@@ -1,0 +1,36 @@
+// 资料站配置文件（按需填写后即可使用，无需修改页面代码）
+window.ARCHIVE_CONFIG = {
+  siteTitle: "公共学习资料归档站",
+  siteSubtitle: "课程真题 · 复习笔记 · 四六级真题与听力",
+
+  // 1. 直连存储前缀（推荐：填入 Cloudflare R2 / OSS / 静态文件服务器域名，结尾不要带斜杠）
+  // 填好后，网页内支持单文件“直接下载”和“在线预览 PDF / 播放音频”
+  // 例如: "https://files.your-domain.com"
+  directBaseUrl: "",
+
+  // 2. GitHub Releases 整包下载配置（填入匿名小号仓库，格式: "用户名/仓库名"）
+  githubRepo: "a01028092089-dotcom/study-archive",
+  releaseTag: "v1.0",
+
+  // 国内 GitHub 加速节点（可按需增删或调整默认顺序）
+  githubMirrors: [
+    { label: "国内加速 1 (ghfast)", prefix: "https://ghfast.top/" },
+    { label: "国内加速 2 (gh-proxy)", prefix: "https://gh-proxy.com/" },
+    { label: "GitHub 原站直连", prefix: "" }
+  ],
+
+  // 四个分类整包文件名（对应 releases 目录下的打包文件）
+  releasePacks: [
+    { id: "01", name: "课程真题合集", file: "01_课程真题.zip", desc: "各学科历年期末试卷" },
+    { id: "02", name: "复习笔记与题库", file: "02_课程笔记.zip", desc: "课程笔记、提纲与复习题库" },
+    { id: "03", name: "四六级真题与解析", file: "03_四六级真题与解析.zip", desc: "历年 CET-4 / CET-6 试卷及解析" },
+    { id: "04", name: "四六级听力音频", file: "04_四六级听力音频.zip", desc: "历年听力 MP3 / M4A 原声" }
+  ],
+
+  // 3. 网盘分流入口（可选：使用 123云盘 / 夸克 / 百度网盘 时填入，留空则自动隐藏）
+  // 示例: { name: "123 云盘（免登录高速）", url: "https://www.123pan.com/s/xxxx", code: "1234" }
+  netdiskLinks: [],
+
+  // 4. 轻量防爬虫口令（可选：留空 "" 表示直接打开；设置字符串如 "2026" 后访客需输口令才能查看链接）
+  accessPasscode: ""
+};
