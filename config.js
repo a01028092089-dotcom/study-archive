@@ -19,12 +19,13 @@ window.ARCHIVE_CONFIG = {
     { label: "GitHub 原站直连", prefix: "" }
   ],
 
-  // 四个分类整包文件名（对应 releases 目录下的打包文件）
+  // 分类整包文件名（对应 GitHub Release v1.0 资产文件名）
   releasePacks: [
-    { id: "01", name: "课程真题合集", file: "01_课程真题.zip", desc: "各学科历年期末试卷" },
-    { id: "02", name: "复习笔记与题库", file: "02_课程笔记.zip", desc: "课程笔记、提纲与复习题库" },
-    { id: "03", name: "四六级真题与解析", file: "03_四六级真题与解析.zip", desc: "历年 CET-4 / CET-6 试卷及解析" },
-    { id: "04", name: "四六级听力音频", file: "04_四六级听力音频.zip", desc: "历年听力 MP3 / M4A 原声" }
+    { id: "01", name: "课程真题合集", file: "01_course_exams.zip", desc: "各学科历年期末试卷（约 258 MB）" },
+    { id: "02", name: "复习笔记 + AI 实战手记", file: "02_course_notes_and_ai_guide.zip", desc: "课程笔记、题库及附赠《2026 AI 实战手记》38 页 PDF（约 67 MB）" },
+    { id: "03a", name: "英语四级真题与解析", file: "03a_cet4_papers.zip", desc: "历年 CET-4 试卷原卷与答案解析" },
+    { id: "03b", name: "英语六级真题与解析", file: "03b_cet6_papers.zip", desc: "历年 CET-6 试卷原卷与答案解析" },
+    { id: "04", name: "四六级听力音频", file: "04_cet46_audio.zip", desc: "历年听力 MP3 / M4A 原声（约 749 MB）" }
   ],
 
   // 3. 网盘分流入口（可选：使用 123云盘 / 夸克 / 百度网盘 时填入，留空则自动隐藏）
