@@ -30,7 +30,10 @@ window.ARCHIVE_CONFIG = {
 
   // 3. 网盘分流入口（可选：使用 123云盘 / 夸克 / 百度网盘 时填入，留空则自动隐藏）
   // 示例: { name: "123 云盘（免登录高速）", url: "https://www.123pan.com/s/xxxx", code: "1234" }
-  netdiskLinks: [],
+  netdiskLinks: [
+    { name: "123 云盘（永久 · 免提取码 · 423 份完整散文件）", url: "https://4008314280.share.123pan.cn/123pan/J8Xpwh-VxSw", code: "" },
+    { name: "123 云盘（备用链接 · 免提取码）", url: "https://www.123pan.cn/api/srr?sk=J8Xpwh-VxSw&st=s", code: "" }
+  ],
 
   // 4. 轻量防爬虫口令（可选：留空 "" 表示直接打开；设置字符串如 "2026" 后访客需输口令才能查看链接）
   accessPasscode: ""
